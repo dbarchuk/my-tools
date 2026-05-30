@@ -1,22 +1,16 @@
-from pydantic import (
-    AliasChoices,
-    Field,
-    PostgresDsn,
-    RedisDsn,
-)
-
+from pydantic import EmailStr, Field, PostgresDsn, RedisDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     debug: bool = False
-    redis_dsn: RedisDsn = Field(
-        'redis://user:pass@localhost:6379/1',
-        validation_alias=AliasChoices('service_redis_dsn', 'redis_url'),
-    )
-    database_url: PostgresDsn | None = None
+    sql_echo: bool = False
 
-    model_config = SettingsConfigDict(env_prefix="my_prefix_", env_file=".env")
+    redis_url: RedisDsn | None = None
+    database_url: PostgresDsn | None = None
+    admin_emails:  EmailStr = Field(...)
+
+    model_config = SettingsConfigDict(env_file=".env", extra='ignore', env_prefix="")
 
 
 settings = Settings()

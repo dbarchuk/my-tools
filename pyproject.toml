@@ -8,9 +8,13 @@ dependencies = [
     "alembic>=1.18.4",
     "fastapi>=0.115.12",
     "greenlet>=3.2.4",
+    "pydantic[email]>=2.10.6",
     "pydantic-settings>=2.14.1",
     "sqlalchemy>=2.0.44",
+    "ulid-py>=1.1.0",
     "uvicorn>=0.37.0",
+    "psycopg2>=2.9.12",
+    "asyncpg>=0.31.0",
 ]
 
 [dependency-groups]
@@ -18,3 +22,50 @@ dev = [
     "aiosqlite>=0.22.1",
     "ruff>=0.15.15",
 ]
+
+[tool.uv]
+environment = ".venv"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "scripts*"]
+namespaces = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "ARG",  # flake8-unused-arguments
+    "C4",   # flake8-comprehensions
+    "EM",   # flake8-errmsg
+    "G",    # flake8-logging-format
+    "LOG",  # flake8-logging
+    "RSE",  # flake8-raise
+    "RET",  # flake8-return
+    "TCH",  # flake8-type-checking
+    "RUF",  # ruff-specific rules
+    "ISC",  # flake8-implicit-str-concat
+    "PIE",  # flake8-pie
+    "TID",  # flake8-tidy-imports
+]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*" = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "ARG", "C4", "EM", "G", "LOG", "RSE", "RET", "TCH", "RUF", "ISC", "PIE", "TID"]
+"scripts/*" = ["TCH"]
+"__init__.py" = ["F401"]
+"backend/apps/users/models.py" = ["FBT003"]
+"backend/dependencies/startup.py" = ["ARG001"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"

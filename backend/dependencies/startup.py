@@ -1,12 +1,15 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+
 from backend.database.manager import DatabaseManager
+from backend.logger import logger
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("Starting FastAPI")
+    logger.info("Starting FastAPI")
     database_manager = DatabaseManager()
     await database_manager.healthcheck()
     yield
-    # Clean up the ML models and release the resources
-    print("Shutdown FastAPI")
+    logger.info("Shutdown FastAPI")
