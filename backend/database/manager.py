@@ -1,7 +1,6 @@
 from collections.abc import AsyncGenerator
 from pathlib import Path
 
-from pydantic import PostgresDsn
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 

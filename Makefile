@@ -1,4 +1,4 @@
-.PHONY: dev lint lint-fix format migrate upgrade check env-example
+.PHONY: dev lint lint-fix format migrate upgrade check env-example admin
 
 dev:
 	uv run uvicorn backend.main:app --reload
@@ -21,6 +21,9 @@ check:
 
 env-example:
 	uv run python scripts/make_env_example.py
+
+admin:
+	uv run python -m scripts.create_admin $(filter-out $@,$(MAKECMDGOALS))
 
 %:
 	@:

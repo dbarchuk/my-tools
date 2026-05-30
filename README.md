@@ -19,6 +19,8 @@ make migrate     # Create migration: make migrate "description"
 make upgrade     # Apply migrations
 make check       # Verify models match DB
 make env-example # Generate .env.example from .env
+make admin       # Create admin user: make admin email@example.com password
+                 # or: python -m scripts.create_admin --help
 ```
 
 ## Stack
