@@ -6,6 +6,7 @@ from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from alembic import context
+from backend.apps.notes import *  # noqa: F403
 from backend.apps.users import *  # noqa: F403
 from backend.config import settings
 from backend.database.base import Base

@@ -27,9 +27,7 @@ class DatabaseManager:
         if not database_url:
             logger.info("No Database URL attached, using SQLite")
             self.DEFAULT_SQLITE_PATH.parent.mkdir(parents=True, exist_ok=True)
-            database_url = (
-                f"sqlite+aiosqlite:///{self.DEFAULT_SQLITE_PATH.absolute()}"
-            )
+            database_url = f"sqlite+aiosqlite:///{self.DEFAULT_SQLITE_PATH.absolute()}"
         engine_kwargs.update(
             pool_size=pool_size,
             max_overflow=max_overflow,

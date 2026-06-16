@@ -8,9 +8,14 @@ class Settings(BaseSettings):
 
     redis_url: RedisDsn | None = None
     database_url: PostgresDsn | None = None
-    admin_emails:  EmailStr = Field(...)
+    admin_emails: EmailStr = Field(...)
 
-    model_config = SettingsConfigDict(env_file=".env", extra='ignore', env_prefix="")
+    secret_key: str = Field(min_length=32)
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+    refresh_token_expire_days: int = 7
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_prefix="")
 
 
 settings = Settings()

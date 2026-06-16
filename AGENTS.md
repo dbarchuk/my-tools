@@ -57,6 +57,7 @@ make env-example   # generate .env.example from .env
 - Primary keys are ULID (`String(26)`, generated via `ulid-py`)
 - All timestamp columns use `DateTime(timezone=True)` with UTC
 - User model: email is unique, password stores Argon2id hash
+- FK columns use `{relation}_id` naming (e.g. `created_by_id`) with the relationship named without suffix (e.g. `created_by`)
 
 ## Environment
 - `.env` sets `DEBUG=True`

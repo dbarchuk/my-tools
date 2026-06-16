@@ -37,6 +37,6 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             f"{COLORS['method']}{request.method:<7}{COLORS['reset']}"
             f"{COLORS['path']}{request.url.path}{COLORS['reset']} "
             f"{code_color}{status}{COLORS['reset']} "
-            f"{duration*1000:.0f}ms"
+            f"{duration * 1000:.0f}ms"
         )
         return response

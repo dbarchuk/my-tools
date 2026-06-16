@@ -1,15 +1,11 @@
 from datetime import date, datetime
 
-import ulid
 from sqlalchemy import Boolean, Date, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import DateTime
 
 from backend.database.base import Base, CreatedAtUpdatedAtMixin, SoftDeletableMixin
-
-
-def new_ulid() -> str:
-    return str(ulid.new())
+from backend.database.utils import new_ulid
 
 
 class User(CreatedAtUpdatedAtMixin, SoftDeletableMixin, Base):
@@ -27,3 +23,5 @@ class User(CreatedAtUpdatedAtMixin, SoftDeletableMixin, Base):
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
 
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    notes: Mapped[list["Note"]] = relationship(back_populates="created_by")  # noqa: F821

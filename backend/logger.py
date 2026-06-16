@@ -25,9 +25,7 @@ def setup_logger(name: str = "my-tools") -> logging.Logger:
 
     handler = logging.StreamHandler(sys.stdout)
     handler.setLevel(logging.DEBUG)
-    handler.setFormatter(
-        ColoredFormatter("%(asctime)s %(levelname)-8s %(message)s", datefmt="%H:%M:%S")
-    )
+    handler.setFormatter(ColoredFormatter("%(asctime)s %(levelname)-8s %(message)s", datefmt="%H:%M:%S"))
 
     logger.handlers.clear()
     logger.addHandler(handler)

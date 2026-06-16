@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime
 
 from fastapi import HTTPException, status
 from sqlalchemy import exists as sa_exists
@@ -7,9 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import DateTime
 
-
-def utcnow() -> datetime:
-    return datetime.now(UTC)
+from backend.database.utils import utcnow
 
 
 class Base(DeclarativeBase):

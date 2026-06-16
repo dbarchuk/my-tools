@@ -16,6 +16,8 @@ dependencies = [
     "psycopg2>=2.9.12",
     "asyncpg>=0.31.0",
     "pwdlib[argon2]>=0.2.0",
+    "pyjwt[crypto]>=2.10.0",
+    "python-multipart>=0.0.20",
 ]
 
 [dependency-groups]
@@ -63,7 +65,7 @@ select = [
 "alembic/versions/*" = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "ARG", "C4", "EM", "G", "LOG", "RSE", "RET", "TCH", "RUF", "ISC", "PIE", "TID"]
 "scripts/*" = ["TCH"]
 "__init__.py" = ["F401"]
-"backend/apps/users/models.py" = ["FBT003"]
+"backend/apps/users/*.py" = ["B008", "FBT003"]
 "backend/dependencies/startup.py" = ["ARG001"]
 
 [tool.ruff.format]
